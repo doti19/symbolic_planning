@@ -2,12 +2,14 @@
 
 `wtm_double.tex` is the main document. It continues the earlier seminar outline using the University of Hamburg WTM double-column template. The local `IEEEtran.cls` matches the class in `template_tex_paper_doublecol_wtm 2`. The source retains the template's A4 text area, conference layout, header conventions, and `plain` BibTeX style. `bib.bib` contains the references.
 
-The two vector charts in `src/` are build inputs. The paper can be compiled directly from this directory or by uploading its source, bibliography, class, and `src/` to Overleaf and selecting `wtm_double.tex` as the main document.
+The two vector PDFs in `src/` are included explicitly in final graphics mode. The paper can be compiled directly from this directory or by uploading its source, bibliography, class, and `src/` to Overleaf and selecting `wtm_double.tex` as the main document.
 
 ```bash
 cd paper
-latexmk -pdf -outdir=build wtm_double.tex
+latexmk -norc -pdf -outdir=build wtm_double.tex
 ```
+
+Use a fresh `build/` directory for a clean compile. The `-norc` flag prevents personal latexmk settings from affecting the build.
 
 With Tectonic, use `mkdir -p build && tectonic --outdir build wtm_double.tex`. The delivered PDF was built with latexmk, pdfLaTeX, and BibTeX (TeX Live 2026). Tectonic 0.17.0 also produced four pages. The delivered `wtm_double.pdf` includes references within the four-page limit.
 
